@@ -1,9 +1,9 @@
 import streamlit as st
-import pickle
 import re
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import pickle
 
 # Page configuration
 st.set_page_config(
@@ -51,6 +51,7 @@ model, vectorizer, tools = load_models()
 st.title("⭐ Product Review Analyzer")
 st.markdown("""
 This app analyzes product reviews and predicts whether they are **Positive** or **Negative** using Natural Language Processing.
+**Enhanced with 98.9% accuracy** - trained on 5,009 diverse product reviews across multiple categories!
 Enter a review below or upload multiple reviews to analyze!
 """)
 
@@ -63,11 +64,11 @@ st.sidebar.markdown("---")
 # Model Performance
 st.sidebar.header("🎯 Model Performance")
 col1, col2 = st.sidebar.columns(2)
-col1.metric("Accuracy", "97.6%", delta="High")
+col1.metric("Accuracy", "98.9%", delta="Excellent")
 col2.metric("Model", "NB")
 
-st.sidebar.progress(0.976)
-st.sidebar.caption("Trained on 2,486 reviews")
+st.sidebar.progress(0.989)
+st.sidebar.caption("Trained on 5,009 reviews")
 
 st.sidebar.markdown("---")
 
@@ -97,7 +98,7 @@ st.sidebar.markdown("---")
 # Stats
 st.sidebar.caption("📈 Features: 1500 words")
 st.sidebar.caption("🎓 Algorithm: Multinomial Naive Bayes")
-st.sidebar.caption("📦 Training Data: Restaurant Reviews")
+st.sidebar.caption("📦 Training Data: Product Reviews (5,009 samples)")
 
 # Main tabs
 tab1, tab2 = st.tabs(["📝 Single Review", "📊 Batch Analysis"])
@@ -148,7 +149,7 @@ with tab1:
                 with col2:
                     st.subheader("🔧 Preprocessing")
                     st.write("**Original Text:**")
-                    st.write(f"_{review_input}_")
+                    st.write(f"{review_input}")
                     st.write("**Cleaned Text:**")
                     st.code(cleaned)
                     st.write("**Word Count:**")
